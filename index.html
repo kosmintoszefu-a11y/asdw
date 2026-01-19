@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ST4R SH0P - Premium E-papierosy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⭐</text></svg>">
+</head>
+<body>
+    <!-- Nawigacja -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="window.location.href='index.html'">
+                <span class="logo-text">ST4R</span>
+                <span class="logo-accent">SH0P</span>
+                <div class="logo-glow"></div>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#products" class="nav-link">Produkty</a></li>
+                <li><a href="#categories" class="nav-link">Kategorie</a></li>
+                <li><a href="#brands" class="nav-link">Marki</a></li>
+            </ul>
+            
+            <div class="nav-right">
+                <div class="cart-icon" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                    <div class="pulse-effect"></div>
+                </div>
+                <div class="hamburger" id="hamburger">
+                    <div class="line"></div>
+                    <div class="line"></div>
+                    <div class="line"></div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="title-part">ELEKTRONICZNE</span>
+                <span class="title-part neon">PAPIEROSY</span>
+                <span class="title-part">PREMIUM</span>
+            </h1>
+            <p class="hero-subtitle">Najlepsze jednorazówki, liquidy i akcesoria w najlepszych cenach</p>
+            <div class="hero-buttons">
+                <a href="#products" class="btn btn-primary">Zobacz produkty</a>
+                <a href="#categories" class="btn btn-secondary">Przeglądaj kategorie</a>
+            </div>
+        </div>
+        <div class="hero-bg">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="vapor-animation"></div>
+        </div>
+    </section>
+
+    <!-- Koszyk -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2><i class="fas fa-shopping-cart"></i> Twój koszyk</h2>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart">
+                <i class="fas fa-shopping-basket"></i>
+                <p>Twój koszyk jest pusty</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Suma:</span>
+                <span id="cartTotal">0.00 zł</span>
+            </div>
+            <button class="btn btn-checkout" id="goToCheckout">Przejdź do płatności</button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- Produkty -->
+    <section class="products-section" id="products">
+        <div class="section-header">
+            <h2 class="section-title">Popularne produkty</h2>
+            <div class="title-line"></div>
+        </div>
+        
+        <div class="category-filter">
+            <button class="filter-btn active" data-filter="all">Wszystkie</button>
+            <button class="filter-btn" data-filter="jednorazowki">Jednorazówki</button>
+            <button class="filter-btn" data-filter="boxy">Boxy</button>
+            <button class="filter-btn" data-filter="liquid">Liquid</button>
+            <button class="filter-btn" data-filter="wkłady">Wkłady</button>
+        </div>
+        
+        <div class="products-container" id="productsContainer">
+            <!-- Dynamiczne produkty -->
+        </div>
+    </section>
+
+    <!-- Kategorie -->
+    <section class="categories-section" id="categories">
+        <div class="section-header">
+            <h2 class="section-title">Kategorie produktów</h2>
+            <div class="title-line"></div>
+        </div>
+        <div class="categories-container">
+            <!-- Dynamiczne kategorie -->
+        </div>
+    </section>
+
+    <!-- Marki -->
+    <section class="brands-section" id="brands">
+        <div class="section-header">
+            <h2 class="section-title">Nasze marki</h2>
+            <div class="title-line"></div>
+        </div>
+        <div class="brands-container">
+            <!-- Dynamiczne marki -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <span class="logo-text">ST4R</span>
+                    <span class="logo-accent">SH0P</span>
+                </div>
+                <p class="footer-text">Najlepszy sklep z e-papierosami w Polsce. Gwarancja jakości, szybka dostawa i najlepsze ceny.</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-discord"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Kategorie</h3>
+                <ul class="footer-links">
+                    <li><a href="#products" data-filter="jednorazowki" class="category-link">Jednorazówki</a></li>
+                    <li><a href="#products" data-filter="boxy" class="category-link">Boxy</a></li>
+                    <li><a href="#products" data-filter="liquid" class="category-link">Liquid</a></li>
+                    <li><a href="#products" data-filter="wkłady" class="category-link">Wkłady</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Marki</h3>
+                <ul class="footer-links">
+                    <li><a href="#products" data-brand="oxva">Oxva</a></li>
+                    <li><a href="#products" data-brand="merrymi">Merrymi</a></li>
+                    <li><a href="#products" data-brand="wga">WGA</a></li>
+                    <li><a href="#products" data-brand="happbar">HappBar</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Kontakt</h3>
+                <ul class="footer-contact">
+                    <li><i class="fas fa-envelope"></i> kontakt@st4rshop.pl</li>
+                    <li><i class="fas fa-phone"></i> +48 123 456 789</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Warszawa, Polska</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 ST4R SH0P. Wszelkie prawa zastrzeżone.</p>
+            <p>Strona przeznaczona dla osób pełnoletnich.</p>
+        </div>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

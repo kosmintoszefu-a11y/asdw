@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ST4R SH0P - Płatność</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="checkout.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⭐</text></svg>">
+</head>
+<body>
+    <!-- Nawigacja -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="window.location.href='index.html'">
+                <span class="logo-text">ST4R</span>
+                <span class="logo-accent">SH0P</span>
+                <div class="logo-glow"></div>
+            </div>
+            
+            <div class="nav-right">
+                <div class="cart-icon" onclick="window.location.href='index.html'">
+                    <i class="fas fa-store"></i>
+                    <span>Sklep</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Checkout Container -->
+    <div class="checkout-container">
+        <div class="checkout-header">
+            <h1><i class="fas fa-shopping-bag"></i> Podsumowanie zamówienia</h1>
+            <a href="index.html" class="back-to-shop">
+                <i class="fas fa-arrow-left"></i> Wróć do sklepu
+            </a>
+        </div>
+        
+        <div class="checkout-grid">
+            <!-- Podsumowanie zamówienia -->
+            <div class="order-summary">
+                <h2><i class="fas fa-receipt"></i> Twoje zamówienie</h2>
+                <div class="summary-items" id="checkoutItems">
+                    <div class="loading-cart">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Ładowanie koszyka...</p>
+                    </div>
+                </div>
+                <div class="summary-total">
+                    <div class="total-row">
+                        <span>Suma produktów:</span>
+                        <span id="subtotal">0.00 zł</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Dostawa:</span>
+                        <span id="shipping">14.99 zł</span>
+                    </div>
+                    <div class="total-row grand-total">
+                        <span>Łącznie do zapłaty:</span>
+                        <span id="grandTotal">0.00 zł</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Formularz danych -->
+            <div class="checkout-form">
+                <h2><i class="fas fa-user"></i> Dane odbiorcy</h2>
+                
+                <form id="checkoutForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="firstName"><i class="fas fa-user"></i> Imię *</label>
+                            <input type="text" id="firstName" name="firstName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="lastName"><i class="fas fa-user"></i> Nazwisko *</label>
+                            <input type="text" id="lastName" name="lastName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email"><i class="fas fa-envelope"></i> Email *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone"><i class="fas fa-phone"></i> Numer telefonu *</label>
+                            <input type="tel" id="phone" name="phone" placeholder="123456789" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="parcelLocker"><i class="fas fa-box"></i> Adres paczkomatu *</label>
+                        <input type="text" id="parcelLocker" name="parcelLocker" placeholder="WAW12345A" required>
+                        <small class="help-text">Wpisz numer paczkomatu InPost</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="notes"><i class="fas fa-sticky-note"></i> Uwagi do zamówienia</label>
+                        <textarea id="notes" name="notes" rows="3" placeholder="Dodatkowe informacje..."></textarea>
+                    </div>
+                    
+                    <h2><i class="fas fa-credit-card"></i> Metoda płatności</h2>
+                    
+                    <div class="payment-methods">
+                        <div class="payment-option">
+                            <input type="radio" id="paypal" name="payment" value="PayPal" checked>
+                            <label for="paypal">
+                                <i class="fab fa-paypal"></i>
+                                <span>PayPal</span>
+                            </label>
+                        </div>
+                        
+                        <div class="payment-option">
+                            <input type="radio" id="blik" name="payment" value="BLIK">
+                            <label for="blik">
+                                <i class="fas fa-bolt"></i>
+                                <span>BLIK</span>
+                            </label>
+                        </div>
+                        
+                        <div class="payment-option">
+                            <input type="radio" id="paysafecard" name="payment" value="PaySafeCard">
+                            <label for="paysafecard">
+                                <i class="fas fa-credit-card"></i>
+                                <span>PaySafeCard</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="terms-agreement">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <label for="terms">
+                            Akceptuję <a href="#">regulamin</a> i potwierdzam, że mam ukończone 18 lat *
+                        </label>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-submit" id="submitOrder">
+                            <i class="fas fa-lock"></i> Złóż zamówienie
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal potwierdzenia -->
+    <div class="confirmation-modal" id="confirmationModal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Zamówienie złożone!</h2>
+            <p id="confirmationMessage">Twoje zamówienie zostało pomyślnie złożone.</p>
+            <div class="order-details" id="orderDetails"></div>
+            <div class="modal-actions">
+                <button class="btn btn-primary" onclick="window.location.href='index.html'">
+                    <i class="fas fa-home"></i> Wróć do sklepu
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="checkout.js"></script>
+</body>
+</html>
